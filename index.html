@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Name - Ultra Minimalist Portfolio</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        /* Custom styles for ultra-minimalism */
+        :root {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+            color: #111827; /* Near black text */
+        }
+        .section-padding {
+            padding: 4rem 1rem;
+        }
+        .section-heading {
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: 700;
+        }
+        /* Active link indicator (minimal) */
+        .nav-link.active {
+            color: #111827;
+            border-bottom: 2px solid #111827;
+        }
+        /* Simple hover state for blocks */
+        .content-block {
+            transition: background-color 0.2s;
+            border-bottom: 1px solid #e5e7eb; /* Light border divider */
+        }
+        .content-block:hover {
+            background-color: #f9fafb; /* Very slight gray hover */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header & Navigation (Fixed top, simple) -->
+    <header class="sticky top-0 z-50 bg-white border-b border-gray-100">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-16">
+            <a href="#home" class="text-2xl font-bold text-gray-900">YourName.</a>
+            <nav class="hidden md:flex space-x-6">
+                <a href="#about" class="nav-link text-gray-700 hover:text-gray-900 transition duration-300">About</a>
+                <a href="#work" class="nav-link text-gray-700 hover:text-gray-900 transition duration-300">Work</a>
+                <a href="#contact" class="nav-link text-gray-700 hover:text-gray-900 transition duration-300">Contact</a>
+            </nav>
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-button" class="md:hidden text-gray-700 hover:text-gray-900 focus:outline-none">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </div>
+        <!-- Mobile Menu (JS will toggle 'hidden') -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white absolute w-full border-t border-gray-100">
+            <a href="#about" class="block py-3 px-4 text-base text-gray-700 hover:bg-gray-50 hover:text-gray-900 nav-link">About</a>
+            <a href="#work" class="block py-3 px-4 text-base text-gray-700 hover:bg-gray-50 hover:text-gray-900 nav-link">Work</a>
+            <a href="#contact" class="block py-3 px-4 text-base text-gray-700 hover:bg-gray-50 hover:text-gray-900 nav-link">Contact</a>
+        </div>
+    </header>
+
+    <main class="container mx-auto max-w-4xl">
+        
+        <!-- Home/Hero Section -->
+        <section id="home" class="section-padding min-h-[70vh] flex items-center">
+            <div class="w-full">
+                <p class="text-2xl text-gray-500 mb-2">Hello, I'm</p>
+                <h1 class="text-6xl md:text-7xl font-extrabold text-gray-900 leading-tight mb-4">
+                    YOUR NAME
+                </h1>
+                <h2 class="text-3xl font-light text-indigo-600 mb-8">
+                    Building performant web applications with clean architecture.
+                </h2>
+                <a href="#work" class="inline-block border-2 border-gray-900 text-gray-900 hover:bg-gray-900 hover:text-white font-medium py-3 px-8 transition duration-300">
+                    Explore Work <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+        </section>
+
+        <!-- About Me Section (Integrated Tech Stack) -->
+        <section id="about" class="section-padding border-t border-gray-200">
+            <h2 class="section-heading text-xl text-gray-500 mb-6">
+                01 / About
+            </h2>
+            <div class="space-y-6 text-lg text-gray-700">
+                <p>
+                    I am a passionate developer with over five years of experience specializing in building scalable and performance-focused web applications. My background is in **MERN stack development**, where I focus on clean code, testability, and delivering excellent user experiences.
+                </p>
+                <p>
+                    I enjoy solving complex technical challenges and maintaining a high standard of quality in every project. This site serves as a portfolio for my projects and a platform for sharing my insights on web architecture and development tools.
+                </p>
+            </div>
+            
+            <!-- Tech Stack List (Minimal) -->
+            <div class="mt-10 p-6 border border-gray-100 rounded-lg">
+                <h3 class="text-xl font-semibold mb-4 text-gray-900">Core Technologies</h3>
+                <ul class="list-none grid sm:grid-cols-2 gap-4 text-gray-700">
+                    <li><i class="fab fa-react w-4 text-indigo-500 mr-2"></i> React, Next.js, TypeScript</li>
+                    <li><i class="fab fa-node-js w-4 text-indigo-500 mr-2"></i> Node.js, Express, Serverless</li>
+                    <li><i class="fas fa-database w-4 text-indigo-500 mr-2"></i> PostgreSQL, MongoDB, Firestore</li>
+                    <li><i class="fas fa-terminal w-4 text-indigo-500 mr-2"></i> Git, Docker, CI/CD</li>
+                </ul>
+                <a href="#" class="inline-block text-gray-700 hover:text-indigo-600 font-medium mt-6 border-b border-gray-400 pb-0.5 text-sm">
+                    Download Full Resume <i class="fas fa-file-pdf ml-1"></i>
+                </a>
+            </div>
+        </section>
+
+        <!-- Combined Work Section (Projects & Blog) -->
+        <section id="work" class="section-padding border-t border-gray-200">
+            <h2 class="section-heading text-xl text-gray-500 mb-6">
+                02 / Work & Insights
+            </h2>
+            
+            <h3 class="text-3xl font-bold text-gray-900 mb-6 mt-12">Featured Projects</h3>
+            <!-- Projects (Ultra Minimal List Style) -->
+            <div class="divide-y divide-gray-100">
+                <!-- Project 1 -->
+                <a href="#" class="content-block flex justify-between items-center py-4 px-2">
+                    <div class="flex-grow">
+                        <h4 class="text-xl font-semibold text-gray-900">SaaS Analytics Dashboard</h4>
+                        <p class="text-sm text-gray-500">React, Node.js, PostgreSQL</p>
+                    </div>
+                    <i class="fas fa-arrow-right text-gray-500 ml-4"></i>
+                </a>
+
+                <!-- Project 2 -->
+                <a href="#" class="content-block flex justify-between items-center py-4 px-2">
+                    <div class="flex-grow">
+                        <h4 class="text-xl font-semibold text-gray-900">Modern Blog Theme (Next.js)</h4>
+                        <p class="text-sm text-gray-500">Next.js, Tailwind CSS, MDX</p>
+                    </div>
+                    <i class="fas fa-arrow-right text-gray-500 ml-4"></i>
+                </a>
+
+                <!-- Project 3 (Added a third project for variety) -->
+                <a href="#" class="content-block flex justify-between items-center py-4 px-2">
+                    <div class="flex-grow">
+                        <h4 class="text-xl font-semibold text-gray-900">Collaborative Whiteboard App</h4>
+                        <p class="text-sm text-gray-500">Vue.js, WebSockets, Redis</p>
+                    </div>
+                    <i class="fas fa-arrow-right text-gray-500 ml-4"></i>
+                </a>
+            </div>
+            
+            <h3 class="text-3xl font-bold text-gray-900 mb-6 mt-12">Latest Blog Posts</h3>
+            <!-- Blog Posts (Ultra Minimal List Style) -->
+            <div class="divide-y divide-gray-100">
+                <!-- Blog Post 1 -->
+                <a href="#" class="content-block flex justify-between items-center py-4 px-2">
+                    <div class="flex-grow">
+                        <h4 class="text-xl font-semibold text-gray-900">Micro-Frontends and Monorepos</h4>
+                        <p class="text-sm text-gray-500">Architecture / July 20, 2025</p>
+                    </div>
+                    <i class="fas fa-arrow-right text-gray-500 ml-4"></i>
+                </a>
+
+                <!-- Blog Post 2 -->
+                <a href="#" class="content-block flex justify-between items-center py-4 px-2">
+                    <div class="flex-grow">
+                        <h4 class="text-xl font-semibold text-gray-900">Optimizing Database Queries</h4>
+                        <p class="text-sm text-gray-500">Performance / June 5, 2025</p>
+                    </div>
+                    <i class="fas fa-arrow-right text-gray-500 ml-4"></i>
+                </a>
+
+                <!-- Blog Post 3 -->
+                <a href="#" class="content-block flex justify-between items-center py-4 px-2">
+                    <div class="flex-grow">
+                        <h4 class="text-xl font-semibold text-gray-900">Why Utility-First CSS Wins</h4>
+                        <p class="text-sm text-gray-500">Design / May 1, 2025</p>
+                    </div>
+                    <i class="fas fa-arrow-right text-gray-500 ml-4"></i>
+                </a>
+            </div>
+            <div class="text-center mt-8">
+                <a href="#work" class="inline-block text-gray-700 hover:text-indigo-600 font-medium text-sm border-b border-gray-400 pb-0.5">
+                    View All Work <i class="fas fa-long-arrow-alt-right ml-1"></i>
+                </a>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section-padding border-t border-gray-200">
+            <h2 class="section-heading text-xl text-gray-500 mb-6">
+                03 / Contact
+            </h2>
+            <div class="max-w-xl mx-auto">
+                <p class="text-lg text-gray-700 mb-8 text-center">
+                    I'm currently available for full-time roles and freelance opportunities. Say hello!
+                </p>
+
+                <form class="space-y-6">
+                    <div>
+                        <input type="text" id="name" name="name" class="block w-full border-b border-gray-300 p-3 focus:border-indigo-600 focus:outline-none" placeholder="Your Name" required>
+                    </div>
+                    <div>
+                        <input type="email" id="email" name="email" class="block w-full border-b border-gray-300 p-3 focus:border-indigo-600 focus:outline-none" placeholder="Your Email" required>
+                    </div>
+                    <div>
+                        <textarea id="message" name="message" rows="4" class="block w-full border-b border-gray-300 p-3 focus:border-indigo-600 focus:outline-none" placeholder="Your Message" required></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 transition duration-300">
+                        Send Message <i class="fas fa-paper-plane ml-2"></i>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-200 py-6">
+        <div class="container mx-auto px-4 text-center">
+            <div class="flex justify-center space-x-6 mb-3">
+                <a href="https://github.com/yourhandle" target="_blank" class="text-gray-700 hover:text-indigo-600 text-2xl transition duration-300" title="GitHub">
+                    <i class="fab fa-github"></i>
+                </a>
+                <a href="https://linkedin.com/in/yourhandle" target="_blank" class="text-gray-700 hover:text-indigo-600 text-2xl transition duration-300" title="LinkedIn">
+                    <i class="fab fa-linkedin"></i>
+                </a>
+                <a href="mailto:you@example.com" class="text-gray-700 hover:text-indigo-600 text-2xl transition duration-300" title="Email">
+                    <i class="fas fa-envelope"></i>
+                </a>
+            </div>
+            <p class="text-gray-500 text-xs">
+                &copy; 2025 Your Name. Minimalist.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // JavaScript for mobile menu toggle and active nav link (unchanged)
+        document.addEventListener('DOMContentLoaded', () => {
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('section');
+
+            // 1. Mobile Menu Toggle
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Hide mobile menu when a link is clicked
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            // 2. Active Navigation Link highlighting
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.3 // Section is active when 30% of it is visible
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        // Remove 'active' from all links
+                        navLinks.forEach(link => link.classList.remove('active'));
+
+                        // Get the corresponding nav link using the section ID
+                        const activeLink = document.querySelector(`.nav-link[href="#${entry.target.id}"]`);
+                        if (activeLink) {
+                            activeLink.classList.add('active');
+                        }
+                    }
+                });
+            }, observerOptions);
+
+            // Observe main sections
+            sections.forEach(section => {
+                // Adjusting observation based on combined section structure
+                if (section.id === 'work') {
+                    observer.observe(section);
+                } else if (section.id === 'about') {
+                     observer.observe(section);
+                } else if (section.id === 'contact') {
+                     observer.observe(section);
+                } else if (section.id === 'home') {
+                     observer.observe(section);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
